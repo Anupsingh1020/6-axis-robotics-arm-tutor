@@ -2,6 +2,8 @@
 
 An interactive educational simulator for exploring the kinematics of a generic six-axis robotic arm. The app combines a Streamlit interface, a Plotly 3D visualization, and an optional AI-powered robotics tutor.
 
+**Live demo:** [Launch the app](https://6-axis-robotics-arm-tutor-vxcicxn5u4oakcsxd4u5nf.streamlit.app/)
+
 > **Safety notice:** This is a learning simulator, not an industrial controller or a safety-rated system. Its illustrative robot geometry is not calibrated to a real robot. Do not use it to control physical machinery.
 
 ## Features
@@ -45,7 +47,7 @@ The rest of the simulator can be used without an API key.
 
 1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/).
 2. Create an app from `Anupsingh1020/6-axis-robotics-arm-tutor`, branch `main`, and entry point `app.py`.
-3. Deploy the app. It runs without a Groq key; the live AI tutor needs the optional secret below.
+3. The deployed app is available at the [live demo](https://6-axis-robotics-arm-tutor-vxcicxn5u4oakcsxd4u5nf.streamlit.app/). It runs without a Groq key; the AI tutor needs the optional secret below.
 4. To enable the AI tutor, open the deployed app's settings and add secrets:
 
    ```toml
