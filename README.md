@@ -41,6 +41,20 @@ The AI tutor sends prompts to Groq when used. API access may be subject to Groq'
 
 The rest of the simulator can be used without an API key.
 
+## Deploy on Streamlit Community Cloud
+
+1. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/).
+2. Create an app from `Anupsingh1020/6-axis-robotics-arm-tutor`, branch `main`, and entry point `app.py`.
+3. Deploy the app. It runs without a Groq key; the live AI tutor needs the optional secret below.
+4. To enable the AI tutor, open the deployed app's settings and add secrets:
+
+   ```toml
+   GROQ_API_KEY = "your-groq-api-key"
+   GROQ_MODEL = "llama-3.3-70b-versatile"
+   ```
+
+   Enter your real key directly in Streamlit's private Secrets settings. Do not commit it to GitHub.
+
 ## Project structure
 
 ```text

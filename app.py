@@ -3,11 +3,27 @@ from pathlib import Path
 
 import numpy as np
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 import plotly.graph_objects as go
 from dotenv import load_dotenv
 from scipy.optimize import least_squares
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
+
+
+def get_setting(name, default=""):
+    value = os.getenv(name, "").strip()
+    if value:
+        return value
+
+    try:
+        value = st.secrets.get(name, default)
+    except StreamlitSecretNotFoundError as exc:
+        if exc.error_id != "no-secrets-found":
+            raise
+        value = default
+    return str(value).strip() or default
+
 
 st.set_page_config(page_title="AxisLab | 6-Axis Robotics Tutor", page_icon="🦾", layout="wide")
 
@@ -559,9 +575,9 @@ elif page == "AI Robotics Tutor":
         with chat_col:
             with st.chat_message("user", avatar=":material/person:"):
                 st.markdown(prompt)
-        api_key = os.getenv("GROQ_API_KEY", "").strip()
+        api_key = get_setting("GROQ_API_KEY")
         if not api_key:
-            st.error("AI Tutor is unavailable: GROQ_API_KEY is missing. Add it to the app's .env file and restart Streamlit.")
+            st.error("AI Tutor is unavailable: GROQ_API_KEY is missing. Configure it in the local .env file or Streamlit app secrets.")
         else:
             try:
                 from groq import (
@@ -589,7 +605,7 @@ elif page == "AI Robotics Tutor":
                         "represents a specific physical robot.\n\n"
                         + current_simulation_context()
                     )
-                    model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip() or "llama-3.3-70b-versatile"
+                    model = get_setting("GROQ_MODEL", "llama-3.3-70b-versatile")
                     api_messages = [{"role": "system", "content": system_prompt}, *messages]
                     with chat_col:
                         with st.chat_message("assistant", avatar=":material/smart_toy:"):
@@ -610,7 +626,7 @@ elif page == "AI Robotics Tutor":
                 except (APITimeoutError, APIConnectionError) as exc:
                     st.error(f"Could not connect to Groq. Check your network connection and try again. Details: {exc}")
                 except AuthenticationError:
-                    st.error("Groq rejected GROQ_API_KEY. Check the key in your .env file and restart Streamlit.")
+                    st.error("Groq rejected GROQ_API_KEY. Check the key in your local .env file or Streamlit app secrets.")
                 except (NotFoundError, BadRequestError) as exc:
                     error_text = str(exc)
                     if isinstance(exc, NotFoundError) or "model" in error_text.casefold():
@@ -672,15 +688,15 @@ elif page == "Settings":
     settings_col, status_col = st.columns(2, gap="large")
     with settings_col.container(border=True):
         st.markdown("**Tutor configuration**")
-        configured_model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip() or "llama-3.3-70b-versatile"
-        st.text_input("Groq model", value=configured_model, disabled=True, help="Configure with the GROQ_MODEL environment variable in .env.")
-        key_is_set = bool(os.getenv("GROQ_API_KEY", "").strip())
+        configured_model = get_setting("GROQ_MODEL", "llama-3.3-70b-versatile")
+        st.text_input("Groq model", value=configured_model, disabled=True, help="Configure with GROQ_MODEL in .env or Streamlit app secrets.")
+        key_is_set = bool(get_setting("GROQ_API_KEY"))
         st.write("API key status")
         if key_is_set:
             st.success("GROQ_API_KEY is configured")
         else:
             st.warning("GROQ_API_KEY is not configured")
-        st.caption("The app loads GROQ_API_KEY from the project .env file and never displays the key.")
+        st.caption("The app reads GROQ_API_KEY from the local .env file or Streamlit app secrets and never displays the key.")
     with status_col.container(border=True):
         st.markdown("**Robot model**")
         st.write("Generic 6R arm · standard DH convention · metres and radians in the transform model")

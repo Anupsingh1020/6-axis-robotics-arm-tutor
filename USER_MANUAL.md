@@ -18,7 +18,7 @@ Follow the steps in README.md.
 4. In **Robot Studio**, move J1–J6 sliders.
 5. Observe the 3D arm and live tool XYZ position.
 6. In **Kinematics Lab**, enter a target XYZ position and calculate joint angles.
-7. In **AI Robotics Tutor**, ask a robotics question. Configure `GROQ_API_KEY` through an environment variable or the local `.env` file to use the live tutor.
+7. In **AI Robotics Tutor**, ask a robotics question. Configure `GROQ_API_KEY` through an environment variable or the local `.env` file; on Streamlit Community Cloud, add it to the app's private Secrets settings.
 8. Use **Project Guide** to review the method and limitations.
 
 ## Suggested screenshots for submission
